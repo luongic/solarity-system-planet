@@ -2,6 +2,8 @@
 
 Mô hình 3D Hệ Mặt Trời chạy trong trình duyệt, dựng bằng three.js. Kích thước, khoảng cách, vị trí theo ngày, trục nghiêng và chiều quay đều lấy theo số liệu thật.
 
+**Trang demo:** https://luongic.github.io/solarity-system-planet/
+
 ## Chạy
 
 Cần Node.js 20.19+ hoặc 22.12+.
