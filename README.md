@@ -33,7 +33,7 @@ Thư mục `dist/` đặt lên máy chủ tĩnh nào cũng chạy, kể cả tro
 | Chọn ngày giờ | bấm vào ngày ở cuối màn hình, hoặc kéo thước thời gian (1800–2200) |
 | Về hiện tại | nút **Bây giờ** |
 
-Phím tắt: `Space` chạy hoặc dừng, `[` `]` chậm hơn hoặc nhanh hơn, `0`–`8` Mặt Trời và tám hành tinh, `H` toàn cảnh, `/` tìm kiếm, `Esc` đóng bảng.
+Phím tắt: `Space` chạy hoặc dừng, `[` `]` chậm hơn hoặc nhanh hơn, `0`–`8` Mặt Trời và tám hành tinh, `H` toàn cảnh, `B` ẩn hoặc hiện thanh bên, `F` toàn màn hình, `/` tìm kiếm, `Esc` đóng bảng.
 
 Trang mở ra ở thời điểm hiện tại và chạy với tốc độ một ngày mỗi giây. Chọn một ngày thì thời gian dừng lại ở ngày đó. Khi bay tới gần một thiên thể quay nhanh, tốc độ tự giảm để kịp nhìn.
 

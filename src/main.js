@@ -6,7 +6,7 @@ import { Viewer } from './scene/viewer.js';
 import { Clock, SPEEDS } from './sim/clock.js';
 import { TAU, clamp } from './sim/math.js';
 import { Catalog } from './ui/catalog.js';
-import { h } from './ui/dom.js';
+import { h, iconButton, relabel } from './ui/dom.js';
 import { InfoPanel } from './ui/info.js';
 import { TimeBar } from './ui/timebar.js';
 import { ScaleBar, ScaleSwitch, Tools } from './ui/tools.js';
@@ -27,7 +27,9 @@ function start() {
   const info = new InfoPanel($('#info'), { viewer, onSelect: select, onClose: closeInfo, onToggle: layout });
   const catalog = new Catalog($('#list'), { viewer, onSelect: select, onHover: (id) => { viewer.labels.hover = id; }, onAsteroid: selectDot });
   const bar = new TimeBar($('#time'), clock, { onEvent: goEvent, onSpeed: (level) => { if (level !== null) own = level; } });
-  new Tools($('#tools'), { viewer, onHome: home, onMenu: () => menu(!root.classList.contains('menu-open')) });
+  new Tools($('#tools'), { viewer, onHome: home, onMenu: () => menu(!root.classList.contains('menu-open')), onFull: fullscreen });
+  const sideBtn = iconButton('side', '', () => sidebar(!sideShown()), { 'aria-controls': 'catalog' });
+  $('#side').append(sideBtn);
   new ScaleSwitch($('#scale'), viewer);
   const ruler = new ScaleBar($('#ruler'), viewer);
 
@@ -38,7 +40,7 @@ function start() {
     root.classList.toggle('has-info', info.open);
     const r = side ? width($('#info')) : 0, edge = w - (r ? r + 6 : 14);
     viewer.setInsets({
-      l: wide ? $('#catalog').offsetWidth : 0,
+      l: wide && sideShown() ? $('#catalog').offsetWidth : 0,
       r,
       t: side ? 0 : 56,
       b: $('#time').offsetHeight + (!side && info.open ? 134 : 0),
@@ -48,6 +50,25 @@ function start() {
   function menu(open) {
     root.classList.toggle('menu-open', open);
     if (open) catalog.refresh();
+  }
+
+  /** Ẩn hoặc hiện danh mục trên màn hình rộng; màn hình hẹp dùng ngăn kéo (menu) thay thế. */
+  function sideShown() { return !root.classList.contains('side-hidden'); }
+  function markSide(show) {
+    root.classList.toggle('side-hidden', !show);
+    relabel(sideBtn, show ? 'Ẩn thanh bên (B)' : 'Hiện thanh bên (B)');
+    sideBtn.setAttribute('aria-expanded', show);
+  }
+  function sidebar(show) {
+    markSide(show);
+    try { localStorage.setItem('side', show ? 'on' : 'off'); } catch { /* trình duyệt có thể chặn lưu trữ */ }
+    if (show) catalog.refresh();
+    layout(); viewer.refit();
+  }
+
+  async function fullscreen() {
+    if (!document.fullscreenEnabled) return;
+    try { await (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()); } catch { toast('Trình duyệt không cho phép mở toàn màn hình.'); }
   }
 
   // ---- chọn đối tượng ---------------------------------------------------------------
@@ -140,9 +161,11 @@ function start() {
     else if (e.key === '[') bar.speed(-1);
     else if (e.key === ']') bar.speed(1);
     else if (/^[hH]$/.test(e.key)) home();
+    else if (/^[bB]$/.test(e.key)) { if (innerWidth >= 1000) sidebar(!sideShown()); else menu(!root.classList.contains('menu-open')); }
+    else if (/^[fF]$/.test(e.key)) { if (!e.repeat) fullscreen(); }
     else if (e.key === '+' || e.key === '=') viewer.rig.zoom(0.7);
     else if (e.key === '-') viewer.rig.zoom(1 / 0.7);
-    else if (e.key === '/') { menu(innerWidth < 1000); catalog.focusSearch(); }
+    else if (e.key === '/') { if (innerWidth < 1000) menu(true); else if (!sideShown()) sidebar(true); catalog.focusSearch(); }
     else if (/^[0-8]$/.test(e.key) && n) select(n);
     else return;
     e.preventDefault();
@@ -159,6 +182,9 @@ function start() {
   const resize = () => { viewer.resize(); layout(); viewer.refit(); bar.resize(); };
   addEventListener('resize', resize);
   document.fonts.ready.then(() => { viewer.labels.measure(); bar.drawn = null; });
+  let saved = null;
+  try { saved = localStorage.getItem('side'); } catch { /* trình duyệt có thể chặn lưu trữ */ }
+  markSide(saved !== 'off');
   layout();
   viewer.rig.shift = [...viewer.rig.goalShift];
   viewer.update(0);

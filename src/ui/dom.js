@@ -32,6 +32,9 @@ const PATHS = {
   menu: ['M3.5 6h13M3.5 10h13M3.5 14h13'],
   tune: ['M3 6.5h7M14 6.5h3M12 4.5v4M3 13.5h3M10 13.5h7M8 11.5v4'],
   home: ['M3.5 7.2V3.5h3.7M12.8 3.5h3.7v3.7M16.5 12.8v3.7h-3.7M7.2 16.5H3.5v-3.7M10 8.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6'],
+  side: ['M5 4h10a1.8 1.8 0 0 1 1.8 1.8v8.4A1.8 1.8 0 0 1 15 16H5a1.8 1.8 0 0 1-1.8-1.8V5.8A1.8 1.8 0 0 1 5 4M8 4v12'],
+  full: ['M11.5 3.5h5v5M16.5 3.5 11 9M8.5 16.5h-5v-5M3.5 16.5 9 11'],
+  unfull: ['M11 4v5h5M11 9l5.5-5.5M9 16v-5H4M9 11l-5.5 5.5'],
   help: ['M7.4 7.6a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1 .8-1 1.6M10 14.6v.1'],
 };
 
@@ -43,6 +46,12 @@ export function icon(name) {
 }
 
 export const iconButton = (name, label, onclick, props = {}) => h('button', { type: 'button', class: 'ib', 'aria-label': label, title: label, onclick, ...props }, icon(name));
+
+/** Đổi tên (và biểu tượng) của một nút biểu tượng. */
+export function relabel(button, label, name) {
+  button.setAttribute('aria-label', label); button.title = label;
+  if (name) button.replaceChildren(icon(name));
+}
 
 /** Ghi văn bản khi thật sự thay đổi, tránh bắt trình duyệt dàn trang lại mỗi khung hình. */
 export const put = (el, text) => { if (el.__t !== text) { el.__t = text; el.textContent = text; } };

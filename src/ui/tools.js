@@ -1,5 +1,5 @@
 import { AU } from '../sim/math.js';
-import { h, iconButton, popover, put } from './dom.js';
+import { h, iconButton, popover, put, relabel } from './dom.js';
 import { distance, fixed } from './format.js';
 
 const SWITCHES = [
@@ -12,7 +12,7 @@ const GESTURES = [
   ['Xoay', 'kéo chuột trái, hoặc kéo một ngón tay'], ['Phóng to, thu nhỏ', 'lăn chuột, hoặc chụm hai ngón tay'],
   ['Dời khung nhìn', 'kéo chuột phải, hoặc giữ Shift rồi kéo'], ['Xem thông tin', 'bấm vào thiên thể, nhãn tên hoặc một chấm tiểu hành tinh'],
 ];
-const KEYS = [['Phím cách', 'chạy hoặc dừng thời gian'], ['[ và ]', 'chậm hơn, nhanh hơn'], ['0 đến 8', 'Mặt Trời và tám hành tinh'], ['H', 'về toàn cảnh'], ['/', 'tìm thiên thể'], ['Esc', 'đóng bảng đang mở']];
+const KEYS = [['Phím cách', 'chạy hoặc dừng thời gian'], ['[ và ]', 'chậm hơn, nhanh hơn'], ['0 đến 8', 'Mặt Trời và tám hành tinh'], ['H', 'về toàn cảnh'], ['B', 'ẩn hoặc hiện thanh bên'], ['F', 'bật hoặc tắt toàn màn hình'], ['/', 'tìm thiên thể'], ['Esc', 'đóng bảng đang mở']];
 
 const CREDITS = [
   ['Vị trí', 'Hành tinh, Mặt Trăng và bốn vệ tinh lớn của Sao Mộc: thư viện astronomy-engine. Các vệ tinh khác, tiểu hành tinh và sao chổi: JPL Horizons và Small-Body Database (NASA).'],
@@ -26,10 +26,16 @@ const LIMITS = [
 
 /** Cụm nút góc trên bên phải: toàn cảnh, hiển thị, trợ giúp, phóng to thu nhỏ. */
 export class Tools {
-  constructor(host, { viewer, onHome, onMenu }) {
+  constructor(host, { viewer, onHome, onMenu, onFull }) {
     this.viewer = viewer;
     const opt = viewer.options;
     this.homeBtn = iconButton('home', 'Toàn cảnh (H)', onHome);
+    // iPhone và một số trang nhúng không cho phép toàn màn hình: khi đó không hiện nút
+    this.fullBtn = document.fullscreenEnabled && iconButton('full', 'Toàn màn hình (F)', onFull);
+    if (this.fullBtn) document.addEventListener('fullscreenchange', () => {
+      const on = !!document.fullscreenElement;
+      relabel(this.fullBtn, on ? 'Thoát toàn màn hình (F)' : 'Toàn màn hình (F)', on ? 'unfull' : 'full');
+    });
     this.optBtn = iconButton('tune', 'Tùy chọn hiển thị', null, { 'aria-haspopup': 'dialog' });
     this.helpBtn = iconButton('help', 'Hướng dẫn và nguồn dữ liệu', null, { 'aria-haspopup': 'dialog' });
     this.menuBtn = iconButton('menu', 'Danh mục thiên thể', onMenu, { class: 'ib menu' });
@@ -46,6 +52,7 @@ export class Tools {
     );
     host.append(this.menuBtn, h('span', { class: 'gap' }, 'Hệ Mặt Trời'), this.homeBtn,
       h('div', { class: 'zoom' }, iconButton('plus', 'Phóng to', () => viewer.rig.zoom(0.5)), iconButton('minus', 'Thu nhỏ', () => viewer.rig.zoom(2))),
+      this.fullBtn || '',
       h('div', { class: 'holder' }, this.optBtn, options), h('div', { class: 'holder' }, this.helpBtn, help));
     popover(this.optBtn, options);
     popover(this.helpBtn, help, () => { help.scrollTop = 0; });
