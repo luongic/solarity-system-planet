@@ -1,6 +1,5 @@
-import '@fontsource/spectral/400.css';
-import '@fontsource/spectral/500.css';
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/chakra-petch/500.css';
+import '@fontsource-variable/exo-2/wght.css';
 import './styles.css';
 import { regionById } from './data/bodies.js';
 import { Viewer } from './scene/viewer.js';

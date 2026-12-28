@@ -88,6 +88,6 @@ Những phần chỉ là mô phỏng: hình khối của thiên thể nhỏ chư
 | JPL Horizons, JPL Small-Body Database | quỹ đạo vệ tinh, tiểu hành tinh, sao chổi | công hữu |
 | [d3-celestial](https://github.com/ofrohn/d3-celestial) | danh mục sao | BSD-3-Clause |
 | [three.js](https://threejs.org), [astronomy-engine](https://github.com/cosinekitty/astronomy) | dựng hình, tính vị trí | MIT |
-| Spectral, Archivo (qua Fontsource) | phông chữ | OFL 1.1 |
+| Chakra Petch, Exo 2 (qua Fontsource) | phông chữ | OFL 1.1 |
 
 Hai ảnh `callisto` và `ganymede` trong `public/textures/` được phân phối lại theo CC BY-SA 3.0.

@@ -177,7 +177,7 @@ export class TimeBar {
       if (x - last < 30) continue;
       last = x;
       g.fillStyle = strong ? '#ece7dc' : 'rgba(236,231,220,.62)';
-      g.font = `${strong ? 600 : 400} 12px "Archivo Variable", sans-serif`;
+      g.font = `${strong ? 600 : 400} 12px "Exo 2 Variable", sans-serif`;
       g.fillText(cfg.text(d), x, H - 14);
       g.strokeStyle = strong ? '#ece7dc' : 'rgba(236,231,220,.6)';
       g.beginPath(); g.moveTo(x, H - 10); g.lineTo(x, H); g.stroke();

@@ -10,8 +10,8 @@
     "test": "node tests/verify.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^6.0.1",
-    "@fontsource/spectral": "^6.0.1",
+    "@fontsource-variable/exo-2": "^6.0.1",
+    "@fontsource/chakra-petch": "^6.0.1",
     "astronomy-engine": "^2.1.19",
     "three": "^0.188.0"
   },
